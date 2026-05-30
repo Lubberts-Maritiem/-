@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Lubberts Maritiem</title>
+  <meta name="description" content="Neem contact op met Lubberts Maritiem voor maritieme dienstverlening in Noord-Nederland. Bel +31 6 12 79 48 30 of stuur een bericht.">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Barlow+Condensed:wght@300;400;600;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --navy:#1F4879; --navy-dark:#142f52; --navy-mid:#2a5a8e;
+      --light:#dce8f5; --white:#ffffff; --gray:#f4f7fa;
+      --text:#1a2a3a; --text-muted:#5a7080;
+      --accent:#e8a020; --accent2:#c8781a; --border:#c5d8ef;
+      --green:#27ae60; --red:#e74c3c;
+    }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Barlow Condensed',sans-serif; color:var(--text); background:var(--white); line-height:1.6; }
+
+    nav { background:var(--navy); padding:0 5%; display:flex; align-items:center; justify-content:space-between; height:64px; position:sticky; top:0; z-index:1000; box-shadow:0 2px 12px rgba(0,0,0,.25); }
+    .nav-brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .nav-brand img { height:42px; border-radius:4px; }
+    .nav-brand span { color:var(--white); font-family:'Cinzel',serif; font-size:17px; font-weight:600; letter-spacing:.1em; white-space:nowrap; }
+    .nav-links { display:flex; gap:32px; list-style:none; }
+    .nav-links a { color:var(--light); text-decoration:none; font-size:14px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding-bottom:4px; border-bottom:2px solid transparent; transition:color .2s, border-color .2s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--white); border-color:var(--accent); }
+    .nav-cta { background:var(--accent) !important; color:var(--navy-dark) !important; padding:8px 20px !important; border-radius:3px !important; border-bottom:none !important; font-weight:700 !important; }
+    .nav-cta:hover { background:var(--accent2) !important; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--white); border-radius:2px; }
+
+    .page-hero { background:linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 100%); padding:72px 5% 80px; position:relative; overflow:hidden; }
+    .page-hero::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:60px; background:var(--white); clip-path:ellipse(55% 100% at 50% 100%); }
+    .page-hero-inner { position:relative; z-index:2; max-width:700px; }
+    .breadcrumb { font-size:13px; color:rgba(220,232,245,.6); margin-bottom:16px; }
+    .breadcrumb a { color:rgba(220,232,245,.6); text-decoration:none; }
+    .page-hero h1 { font-family:'Cinzel',serif; font-size:clamp(32px,4.5vw,52px); font-weight:600; color:var(--white); line-height:1.2; margin-bottom:20px; }
+    .page-hero p { font-size:18px; color:var(--light); font-weight:300; line-height:1.7; max-width:560px; }
+
+    /* CONTACT SECTIE */
+    #contact-main { padding:80px 5%; background:var(--white); }
+    .contact-layout { display:grid; grid-template-columns:1fr 1.4fr; gap:80px; align-items:start; }
+
+    /* INFO KOLOM */
+    .contact-info-blok { display:flex; flex-direction:column; gap:32px; }
+    .section-label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.18em; color:var(--accent); margin-bottom:12px; }
+    .section-title { font-family:'Cinzel',serif; font-size:clamp(24px,3vw,34px); font-weight:600; color:var(--navy); line-height:1.2; margin-bottom:20px; }
+    .info-intro { font-size:16px; color:var(--text-muted); line-height:1.8; margin-bottom:8px; }
+
+    .contact-kaart { background:var(--gray); border-radius:6px; padding:28px; display:flex; flex-direction:column; gap:20px; }
+    .contact-item { display:flex; gap:16px; align-items:flex-start; }
+    .ci-icon { width:46px; height:46px; background:var(--navy); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+    .ci-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--text-muted); margin-bottom:4px; }
+    .ci-value { font-size:16px; font-weight:600; color:var(--text); }
+    .ci-value a { color:var(--text); text-decoration:none; }
+    .ci-value a:hover { color:var(--navy); }
+
+    .kvk-blok { background:var(--light); border-radius:6px; padding:20px 24px; border-left:4px solid var(--navy); }
+    .kvk-blok table { width:100%; border-collapse:collapse; }
+    .kvk-blok td { padding:6px 0; font-size:15px; color:var(--text); }
+    .kvk-blok td:first-child { font-weight:700; color:var(--text-muted); font-size:12px; text-transform:uppercase; letter-spacing:.08em; width:40%; }
+
+    /* FORMULIER */
+    .contact-formulier { background:var(--white); border-radius:8px; padding:44px; box-shadow:0 4px 28px rgba(31,72,121,.1); border-top:5px solid var(--accent); }
+    .contact-formulier h2 { font-family:'Cinzel',serif; font-size:24px; color:var(--navy); margin-bottom:8px; }
+    .contact-formulier .sub { font-size:15px; color:var(--text-muted); margin-bottom:32px; }
+
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .form-group { margin-bottom:18px; }
+    .form-group label { display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); margin-bottom:7px; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width:100%; padding:11px 14px; border:1.5px solid var(--border); border-radius:3px;
+      font-family:'Barlow Condensed',sans-serif; font-size:15px; color:var(--text);
+      background:var(--white); transition:border-color .2s; outline:none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--navy); }
+    .form-group textarea { height:120px; resize:vertical; }
+    .form-group.required label::after { content:' *'; color:var(--red); }
+
+    .form-submit { background:var(--accent); color:var(--navy-dark); padding:14px 40px; border:none; border-radius:3px; font-family:'Barlow Condensed',sans-serif; font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; cursor:pointer; transition:background .2s, transform .15s; width:100%; }
+    .form-submit:hover { background:var(--accent2); transform:translateY(-1px); }
+
+    .form-notice { font-size:12px; color:var(--text-muted); margin-top:12px; text-align:center; }
+
+    .success-msg { display:none; background:rgba(39,174,96,.1); border:1.5px solid var(--green); color:var(--green); padding:16px 20px; border-radius:4px; font-size:15px; font-weight:600; margin-top:16px; text-align:center; }
+    .success-msg.show { display:block; }
+
+    /* BEDRIJFSGEGEVENS */
+    #bedrijfsgegevens { background:var(--gray); padding:60px 5%; }
+    .bg-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; margin-top:32px; }
+    .bg-item { background:var(--white); border-radius:6px; padding:24px; box-shadow:0 1px 8px rgba(31,72,121,.06); }
+    .bg-item h4 { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--text-muted); margin-bottom:8px; }
+    .bg-item p { font-size:16px; font-weight:600; color:var(--navy); }
+
+    footer { background:var(--navy-dark); padding:48px 5% 28px; color:var(--light); }
+    .footer-inner { display:grid; grid-template-columns:2fr 1fr 1fr; gap:48px; margin-bottom:40px; }
+    .footer-brand img { height:44px; border-radius:4px; margin-bottom:16px; display:block; }
+    .footer-brand p { font-size:14px; color:rgba(197,216,239,.7); line-height:1.7; max-width:300px; }
+    footer h4 { font-family:'Cinzel',serif; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:var(--white); margin-bottom:16px; }
+    footer ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    footer ul a { color:rgba(197,216,239,.7); text-decoration:none; font-size:14px; transition:color .2s; }
+    footer ul a:hover { color:var(--white); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.1); padding-top:24px; display:flex; justify-content:space-between; font-size:12px; color:rgba(197,216,239,.5); flex-wrap:wrap; gap:8px; }
+
+    @media (max-width:900px) {
+      .contact-layout { grid-template-columns:1fr; gap:48px; }
+      .footer-inner { grid-template-columns:1fr; gap:32px; }
+    }
+    @media (max-width:600px) {
+      .form-row { grid-template-columns:1fr; }
+      .contact-formulier { padding:28px 20px; }
+    }
+    @media (max-width:700px) {
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .nav-links.open { display:flex; flex-direction:column; position:absolute; top:64px; left:0; right:0; background:var(--navy-dark); padding:20px 5%; gap:16px; box-shadow:0 8px 20px rgba(0,0,0,.2); }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-brand">
+    <img src="https://lh3.googleusercontent.com/p/AF1QipNPmGEXejPmo3JQpXNtHyYO4kY5Zuu1RRGNE1EW=s1360-w1360-h1020-rw" alt="Lubberts Maritiem">
+    <span>Lubberts Maritiem</span>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="diensten.html">Diensten</a></li>
+    <li><a href="over-ons.html">Over Ons</a></li>
+    <li><a href="live-scanner.html">Live Scanner</a></li>
+    <li><a href="contact.html" class="active nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Contact</div>
+    <h1>Neem Contact Op</h1>
+    <p>Heeft u een vraag, wilt u een offerte of gewoon kennismaken? Wij staan klaar om u te helpen.</p>
+  </div>
+</div>
+
+<section id="contact-main">
+  <div class="contact-layout">
+
+    <!-- INFO -->
+    <div class="contact-info-blok">
+      <div>
+        <div class="section-label">Bereikbaarheid</div>
+        <h2 class="section-title">Contactgegevens</h2>
+        <p class="info-intro">Bel ons, stuur een e-mail of gebruik het formulier. Wij reageren zo snel mogelijk, doorgaans binnen één werkdag.</p>
+      </div>
+
+      <div class="contact-kaart">
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">Telefoon</div>
+            <div class="ci-value"><a href="tel:+31612794830">+31 6 12 79 48 30</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <div class="ci-label">E-mail</div>
+            <div class="ci-value">info@lubbertsmaritiem.nl</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Werkgebied</div>
+            <div class="ci-value">Noord-Nederland</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🕐</div>
+          <div>
+            <div class="ci-label">Bereikbaarheid</div>
+            <div class="ci-value">Ma – Vr: 08:00 – 18:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kvk-blok">
+        <table>
+          <tr>
+            <td>Bedrijfsnaam</td>
+            <td>Lubberts Maritiem</td>
+          </tr>
+          <tr>
+            <td>KVK</td>
+            <td>[in te vullen]</td>
+          </tr>
+          <tr>
+            <td>BTW</td>
+            <td>[in te vullen]</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- FORMULIER -->
+    <div class="contact-formulier">
+      <h2>Stuur een bericht</h2>
+      <p class="sub">Vul het formulier in en wij nemen zo snel mogelijk contact met u op.</p>
+      <form id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group required">
+            <label>Voornaam</label>
+            <input type="text" name="voornaam" placeholder="Jan" required>
+          </div>
+          <div class="form-group required">
+            <label>Achternaam</label>
+            <input type="text" name="achternaam" placeholder="Jansen" required>
+          </div>
+        </div>
+        <div class="form-group required">
+          <label>E-mailadres</label>
+          <input type="email" name="email" placeholder="uw@email.nl" required>
+        </div>
+        <div class="form-group">
+          <label>Telefoonnummer</label>
+          <input type="tel" name="telefoon" placeholder="+31 6 ...">
+        </div>
+        <div class="form-group">
+          <label>Onderwerp</label>
+          <select name="onderwerp">
+            <option value="">— Kies een onderwerp —</option>
+            <option>Maritieme Techniek</option>
+            <option>Scheepvaartdiensten</option>
+            <option>Hydrografische Dienstverlening</option>
+            <option>Live Scanner / VHF</option>
+            <option>Overig</option>
+          </select>
+        </div>
+        <div class="form-group required">
+          <label>Uw bericht</label>
+          <textarea name="bericht" placeholder="Beschrijf uw vraag of verzoek..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Bericht versturen</button>
+        <p class="form-notice">Velden gemarkeerd met * zijn verplicht.</p>
+        <div class="success-msg" id="success-msg">✓ Bedankt voor uw bericht. Wij nemen zo snel mogelijk contact met u op.</div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- BEDRIJFSGEGEVENS -->
+<section id="bedrijfsgegevens">
+  <div class="section-label">Administratief</div>
+  <h2 class="section-title" style="font-size:clamp(20px,2.5vw,28px);">Bedrijfsgegevens</h2>
+  <div class="bg-grid">
+    <div class="bg-item">
+      <h4>Bedrijfsnaam</h4>
+      <p>Lubberts Maritiem</p>
+    </div>
+    <div class="bg-item">
+      <h4>KVK-nummer</h4>
+      <p>[in te vullen]</p>
+    </div>
+    <div class="bg-item">
+      <h4>BTW-nummer</h4>
+      <p>[in te vullen]</p>
+    </div>
+    <div class="bg-item">
+      <h4>Werkgebied</h4>
+      <p>Noord-Nederland</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipNPmGEXejPmo3JQpXNtHyYO4kY5Zuu1RRGNE1EW=s1360-w1360-h1020-rw" alt="Lubberts Maritiem">
+      <p>Professionele maritieme dienstverlening in Noord-Nederland. Van techniek tot hydrografie.</p>
+    </div>
+    <div>
+      <h4>Navigatie</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="diensten.html">Diensten</a></li>
+        <li><a href="over-ons.html">Over Ons</a></li>
+        <li><a href="live-scanner.html">Live Scanner</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+31612794830">+31 6 12 79 48 30</a></li>
+        <li><a href="#">info@lubbertsmaritiem.nl</a></li>
+        <li><a href="#">Noord-Nederland</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Lubberts Maritiem. Alle rechten voorbehouden.</span>
+    <span>KVK: [in te vullen] &nbsp;·&nbsp; BTW: [in te vullen]</span>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const req = this.querySelectorAll('[required]');
+    let valid = true;
+    req.forEach(f => {
+      if (!f.value.trim()) { f.style.borderColor = 'var(--red)'; valid = false; }
+      else { f.style.borderColor = 'var(--border)'; }
+    });
+    if (valid) {
+      document.getElementById('success-msg').classList.add('show');
+      this.reset();
+      this.querySelector('.form-submit').disabled = true;
+      this.querySelector('.form-submit').textContent = 'Verstuurd ✓';
+    }
+  });
+</script>
+
+</body>
+</html>

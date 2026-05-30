@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diensten — Lubberts Maritiem</title>
+  <meta name="description" content="Lubberts Maritiem biedt maritieme techniek, scheepvaartdiensten en hydrografische dienstverlening in Noord-Nederland.">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Barlow+Condensed:wght@300;400;600;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --navy:#1F4879; --navy-dark:#142f52; --navy-mid:#2a5a8e;
+      --light:#dce8f5; --white:#ffffff; --gray:#f4f7fa;
+      --text:#1a2a3a; --text-muted:#5a7080;
+      --accent:#e8a020; --accent2:#c8781a; --border:#c5d8ef;
+    }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Barlow Condensed',sans-serif; color:var(--text); background:var(--white); line-height:1.6; }
+
+    nav { background:var(--navy); padding:0 5%; display:flex; align-items:center; justify-content:space-between; height:64px; position:sticky; top:0; z-index:1000; box-shadow:0 2px 12px rgba(0,0,0,.25); }
+    .nav-brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .nav-brand img { height:42px; border-radius:4px; }
+    .nav-brand span { color:var(--white); font-family:'Cinzel',serif; font-size:17px; font-weight:600; letter-spacing:.1em; white-space:nowrap; }
+    .nav-links { display:flex; gap:32px; list-style:none; }
+    .nav-links a { color:var(--light); text-decoration:none; font-size:14px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding-bottom:4px; border-bottom:2px solid transparent; transition:color .2s, border-color .2s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--white); border-color:var(--accent); }
+    .nav-cta { background:var(--accent) !important; color:var(--navy-dark) !important; padding:8px 20px !important; border-radius:3px !important; border-bottom:none !important; font-weight:700 !important; }
+    .nav-cta:hover { background:var(--accent2) !important; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--white); border-radius:2px; }
+
+    /* PAGE HERO */
+    .page-hero { background:linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 100%); padding:72px 5% 80px; position:relative; overflow:hidden; }
+    .page-hero::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:60px; background:var(--white); clip-path:ellipse(55% 100% at 50% 100%); }
+    .page-hero-inner { position:relative; z-index:2; max-width:700px; }
+    .breadcrumb { font-size:13px; color:rgba(220,232,245,.6); margin-bottom:16px; }
+    .breadcrumb a { color:rgba(220,232,245,.6); text-decoration:none; }
+    .breadcrumb a:hover { color:var(--light); }
+    .page-hero h1 { font-family:'Cinzel',serif; font-size:clamp(32px,4.5vw,52px); font-weight:600; color:var(--white); line-height:1.2; margin-bottom:20px; }
+    .page-hero p { font-size:18px; color:var(--light); font-weight:300; line-height:1.7; max-width:560px; }
+
+    /* DIENST SECTIE */
+    .dienst-sectie { padding:80px 5%; }
+    .dienst-sectie:nth-child(even) { background:var(--gray); }
+
+    .dienst-header { display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:flex-start; margin-bottom:48px; }
+    .dienst-nr { font-family:'Orbitron',monospace; font-size:64px; font-weight:700; color:var(--light); line-height:1; user-select:none; }
+    .dienst-header-text .tag { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.18em; color:var(--accent); margin-bottom:10px; display:block; }
+    .dienst-header-text h2 { font-family:'Cinzel',serif; font-size:clamp(24px,3vw,38px); font-weight:600; color:var(--navy); line-height:1.2; margin-bottom:16px; }
+    .dienst-header-text p { font-size:17px; color:var(--text-muted); max-width:640px; line-height:1.75; }
+
+    .dienst-body { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+    .dienst-details ul { list-style:none; display:flex; flex-direction:column; gap:14px; margin-bottom:32px; }
+    .dienst-details li { display:flex; gap:12px; font-size:16px; color:var(--text); align-items:flex-start; }
+    .dienst-details li::before { content:'✓'; color:var(--accent); font-weight:700; flex-shrink:0; margin-top:1px; }
+    .dienst-details h3 { font-family:'Cinzel',serif; font-size:18px; color:var(--navy); margin-bottom:16px; }
+
+    .dienst-visual { background:var(--light); border-radius:8px; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); position:relative; overflow:hidden; }
+    .dienst-visual-inner { text-align:center; }
+    .dienst-visual-icon { font-size:72px; margin-bottom:16px; display:block; }
+    .dienst-visual-label { font-family:'Cinzel',serif; font-size:16px; color:var(--navy); font-weight:600; }
+
+    .foto-placeholder { background:var(--light); border:2px dashed var(--border); border-radius:8px; padding:40px 24px; text-align:center; color:var(--text-muted); font-size:14px; font-weight:600; line-height:1.6; margin-top:16px; }
+    .foto-placeholder span { display:block; font-size:32px; margin-bottom:10px; }
+
+    /* CTA bar */
+    .cta-bar { background:var(--navy); padding:48px 5%; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+    .cta-bar h3 { font-family:'Cinzel',serif; font-size:22px; color:var(--white); }
+    .cta-bar p { font-size:15px; color:var(--light); margin-top:6px; }
+    .btn-primary { background:var(--accent); color:var(--navy-dark); padding:14px 32px; text-decoration:none; font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; border-radius:3px; transition:background .2s; display:inline-block; white-space:nowrap; }
+    .btn-primary:hover { background:var(--accent2); }
+
+    footer { background:var(--navy-dark); padding:48px 5% 28px; color:var(--light); }
+    .footer-inner { display:grid; grid-template-columns:2fr 1fr 1fr; gap:48px; margin-bottom:40px; }
+    .footer-brand img { height:44px; border-radius:4px; margin-bottom:16px; display:block; }
+    .footer-brand p { font-size:14px; color:rgba(197,216,239,.7); line-height:1.7; max-width:300px; }
+    footer h4 { font-family:'Cinzel',serif; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:var(--white); margin-bottom:16px; }
+    footer ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    footer ul a { color:rgba(197,216,239,.7); text-decoration:none; font-size:14px; transition:color .2s; }
+    footer ul a:hover { color:var(--white); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.1); padding-top:24px; display:flex; justify-content:space-between; font-size:12px; color:rgba(197,216,239,.5); flex-wrap:wrap; gap:8px; }
+
+    @media (max-width:900px) {
+      .dienst-body { grid-template-columns:1fr; }
+      .footer-inner { grid-template-columns:1fr; gap:32px; }
+    }
+    @media (max-width:700px) {
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .nav-links.open { display:flex; flex-direction:column; position:absolute; top:64px; left:0; right:0; background:var(--navy-dark); padding:20px 5%; gap:16px; box-shadow:0 8px 20px rgba(0,0,0,.2); }
+      .dienst-header { grid-template-columns:1fr; }
+      .dienst-nr { font-size:40px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-brand">
+    <img src="https://lh3.googleusercontent.com/p/AF1QipNPmGEXejPmo3JQpXNtHyYO4kY5Zuu1RRGNE1EW=s1360-w1360-h1020-rw" alt="Lubberts Maritiem">
+    <span>Lubberts Maritiem</span>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="diensten.html" class="active">Diensten</a></li>
+    <li><a href="over-ons.html">Over Ons</a></li>
+    <li><a href="live-scanner.html">Live Scanner</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Diensten</div>
+    <h1>Onze Diensten</h1>
+    <p>Lubberts Maritiem levert vakkundige maritieme dienstverlening in Noord-Nederland. Van technisch onderhoud tot hydrografische surveys.</p>
+  </div>
+</div>
+
+<!-- DIENST 1: MARITIEME TECHNIEK -->
+<section class="dienst-sectie" id="techniek">
+  <div class="dienst-header">
+    <div class="dienst-nr">01</div>
+    <div class="dienst-header-text">
+      <span class="tag">Techniek &amp; Onderhoud</span>
+      <h2>Maritieme Techniek</h2>
+      <p>Professioneel onderhoud en reparatie van scheepssystemen, navigatieapparatuur en communicatiesystemen. Wij zorgen dat uw schip veilig en betrouwbaar de wateren op kan.</p>
+    </div>
+  </div>
+  <div class="dienst-body">
+    <div class="dienst-details">
+      <h3>Wat valt hieronder</h3>
+      <ul>
+        <li>Installatie en onderhoud van VHF-marifoons en navigatiesystemen</li>
+        <li>Reparatie van boordelectronica en instrumentenpanelen</li>
+        <li>Periodieke keuring van veiligheidssystemen</li>
+        <li>Storingzoeken en diagnose aan boord</li>
+        <li>Upgrades van GPS, radar en AIS-systemen</li>
+        <li>Advisering bij aanschaf van nieuwe apparatuur</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Offerte aanvragen</a>
+    </div>
+    <div>
+      <div class="dienst-visual">
+        <div class="dienst-visual-inner">
+          <span class="dienst-visual-icon">🔧</span>
+          <div class="dienst-visual-label">Maritieme Techniek</div>
+        </div>
+      </div>
+      <div class="foto-placeholder">
+        <span>📷</span>
+        Eigen foto's worden hier geplaatst.<br>Upload uw beeldmateriaal via de contactpagina.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIENST 2: SCHEEPVAARTDIENSTEN -->
+<section class="dienst-sectie" id="scheepvaart">
+  <div class="dienst-header">
+    <div class="dienst-nr">02</div>
+    <div class="dienst-header-text">
+      <span class="tag">Operationele Dienstverlening</span>
+      <h2>Scheepvaartdiensten</h2>
+      <p>Praktische ondersteuning voor de recreatieve en professionele scheepvaart in Noord-Nederland. Wij kennen de wateren, de regels en de praktijk.</p>
+    </div>
+  </div>
+  <div class="dienst-body">
+    <div class="dienst-details">
+      <h3>Wat valt hieronder</h3>
+      <ul>
+        <li>Begeleiding bij vaarplannen en routeadvies</li>
+        <li>Ondersteuning bij havenoperaties</li>
+        <li>Logistieke coördinatie voor transporten over water</li>
+        <li>Assistentie bij slepen en berging</li>
+        <li>Advies over vaarreglementen en vergunningen</li>
+        <li>Bemanningsondersteuning op aanvraag</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Neem contact op</a>
+    </div>
+    <div>
+      <div class="dienst-visual">
+        <div class="dienst-visual-inner">
+          <span class="dienst-visual-icon">⚓</span>
+          <div class="dienst-visual-label">Scheepvaartdiensten</div>
+        </div>
+      </div>
+      <div class="foto-placeholder">
+        <span>📷</span>
+        Eigen foto's worden hier geplaatst.<br>Upload uw beeldmateriaal via de contactpagina.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIENST 3: HYDROGRAFIE -->
+<section class="dienst-sectie" id="hydrografie">
+  <div class="dienst-header">
+    <div class="dienst-nr">03</div>
+    <div class="dienst-header-text">
+      <span class="tag">Meting &amp; Kartering</span>
+      <h2>Hydrografische Dienstverlening</h2>
+      <p>Professionele waterbodemmetingen en hydrografische surveys voor havens, vaarwegbeheerders en overheden. Nauwkeurige data als basis voor veilig varen.</p>
+    </div>
+  </div>
+  <div class="dienst-body">
+    <div class="dienst-details">
+      <h3>Wat valt hieronder</h3>
+      <ul>
+        <li>Echoloodmeting en waterdieptekartering</li>
+        <li>Bodemprofielen voor havens en vaarwegen</li>
+        <li>Digitale dieptekaarten en rapportages</li>
+        <li>Periodieke controlemetingen</li>
+        <li>Advies bij baggerwerkzaamheden</li>
+        <li>Levering van GIS-data en geodetische verwerking</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Meer informatie</a>
+    </div>
+    <div>
+      <div class="dienst-visual">
+        <div class="dienst-visual-inner">
+          <span class="dienst-visual-icon">🗺️</span>
+          <div class="dienst-visual-label">Hydrografische Dienstverlening</div>
+        </div>
+      </div>
+      <div class="foto-placeholder">
+        <span>📷</span>
+        Eigen foto's worden hier geplaatst.<br>Upload uw beeldmateriaal via de contactpagina.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-bar">
+  <div>
+    <h3>Interesse in onze diensten?</h3>
+    <p>Neem vrijblijvend contact op voor een offerte of meer informatie.</p>
+  </div>
+  <a href="contact.html" class="btn-primary">Contact opnemen</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipNPmGEXejPmo3JQpXNtHyYO4kY5Zuu1RRGNE1EW=s1360-w1360-h1020-rw" alt="Lubberts Maritiem">
+      <p>Professionele maritieme dienstverlening in Noord-Nederland. Van techniek tot hydrografie.</p>
+    </div>
+    <div>
+      <h4>Navigatie</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="diensten.html">Diensten</a></li>
+        <li><a href="over-ons.html">Over Ons</a></li>
+        <li><a href="live-scanner.html">Live Scanner</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+31612794830">+31 6 12 79 48 30</a></li>
+        <li><a href="#">info@lubbertsmaritiem.nl</a></li>
+        <li><a href="#">Noord-Nederland</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Lubberts Maritiem. Alle rechten voorbehouden.</span>
+    <span>KVK: [in te vullen] &nbsp;·&nbsp; BTW: [in te vullen]</span>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+</script>
+
+</body>
+</html>
